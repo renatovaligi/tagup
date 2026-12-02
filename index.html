@@ -757,4 +757,145 @@ html.tgjv-brand .brand .mark{opacity:0}.brand .mark{transition:opacity .25s ease
   var go = function () { buildAtlas(); resize(); render(); start(); };
   if (document.fonts && document.fonts.load) { Promise.all([document.fonts.load('900 40px "Tagup Display"'), document.fonts.load('500 14px "Tagup Text"')]).then(go, go); setTimeout(function () { if (!running) go(); }, 1800); } else go();
 })();
-</script><script>(function(){var d=document.documentElement;d.classList.add('js');var bl=document.querySelectorAll('.blk');if(!('IntersectionObserver' in window)){bl.forEach(function(e){e.classList.add('in')});return}var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.35});bl.forEach(function(e){o.observe(e)})})();</script></body></html>
+</script><script>(function(){var d=document.documentElement;d.classList.add('js');var bl=document.querySelectorAll('.blk');if(!('IntersectionObserver' in window)){bl.forEach(function(e){e.classList.add('in')});return}var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.35});bl.forEach(function(e){o.observe(e)})})();</script><!-- ===== TagUp assistant (risposte predefinite, nessun costo) ===== -->
+<style>
+.tgcb, .tgcb *{box-sizing:border-box}
+.tgcb{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:9999;font-family:inherit}
+.tgcb__btn{display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;background:var(--or,#ff5a1f);color:#0b0d10;width:58px;height:58px;padding:0;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .15s ease,box-shadow .15s ease}
+.tgcb__btn:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(0,0,0,.55)}
+.tgcb__btn svg{width:25px;height:25px;display:block}
+.tgcb__btn .tgcb__x{display:none}
+.tgcb.is-open .tgcb__btn .tgcb__ic{display:none}
+.tgcb.is-open .tgcb__btn .tgcb__x{display:block}
+.tgcb__panel{position:absolute;right:0;bottom:64px;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));background:#0e1116;border:1px solid var(--line-2,rgba(244,241,234,.34));border-radius:18px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.tgcb.is-open .tgcb__panel{display:flex}
+.tgcb__hd{display:flex;align-items:center;gap:11px;padding:15px 16px;border-bottom:1px solid var(--line,rgba(244,241,234,.16));background:#12151a}
+.tgcb__logo{font:800 17px/1 inherit;letter-spacing:.02em;color:var(--ink,#f4f1ea)}
+.tgcb__logo b{color:var(--or,#ff5a1f)}
+.tgcb__hdt{font:600 12px/1.3 inherit;color:var(--mut,#9aa5b3)}
+.tgcb__close{margin-left:auto;background:0;border:0;color:var(--mut,#9aa5b3);cursor:pointer;font-size:22px;line-height:1;padding:2px 6px;border-radius:8px}
+.tgcb__close:hover{color:var(--ink,#f4f1ea)}
+.tgcb__log{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.tgcb__msg{max-width:88%;padding:11px 13px;border-radius:14px;font:400 14px/1.5 inherit;white-space:pre-wrap}
+.tgcb__msg a{color:var(--or,#ff5a1f);text-decoration:underline;word-break:break-word}
+.tgcb__bot{align-self:flex-start;background:#171b21;color:var(--soft,#d6dde6);border-bottom-left-radius:5px}
+.tgcb__me{align-self:flex-end;background:var(--or,#ff5a1f);color:#0b0d10;border-bottom-right-radius:5px;font-weight:500}
+.tgcb__chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.tgcb__chip{background:0;border:1px solid var(--line-2,rgba(244,241,234,.34));color:var(--ink,#f4f1ea);font:600 12.5px/1 inherit;padding:8px 12px;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s}
+.tgcb__chip:hover{border-color:var(--or,#ff5a1f);background:rgba(255,90,31,.1)}
+.tgcb__foot{border-top:1px solid var(--line,rgba(244,241,234,.16));padding:10px;display:flex;gap:8px;background:#12151a}
+.tgcb__in{flex:1;min-width:0;background:#0b0d10;border:1px solid var(--line-2,rgba(244,241,234,.34));border-radius:10px;color:var(--ink,#f4f1ea);font:400 14px inherit;padding:10px 12px;outline:0}
+.tgcb__in:focus{border-color:var(--or,#ff5a1f)}
+.tgcb__send{flex:none;background:var(--or,#ff5a1f);border:0;border-radius:10px;color:#0b0d10;font:700 14px inherit;padding:0 15px;cursor:pointer}
+.tgcb__send:hover{filter:brightness(1.05)}
+.tgcb__note{text-align:center;font:400 10.5px/1.3 inherit;color:var(--mut,#9aa5b3);padding:0 10px 9px;background:#12151a}
+@media (prefers-reduced-motion:reduce){.tgcb *{transition:none!important}.tgcb__log{scroll-behavior:auto}}
+</style>
+
+<div class="tgcb" id="tgcb" aria-live="polite">
+  <div class="tgcb__panel" role="dialog" aria-label="Assistente TagUp" aria-modal="false">
+    <div class="tgcb__hd">
+      <span class="tgcb__logo">Tag<b>Up</b></span>
+      <span class="tgcb__hdt">Assistente automatico</span>
+      <button class="tgcb__close" type="button" aria-label="Chiudi">&times;</button>
+    </div>
+    <div class="tgcb__log" id="tgcbLog"></div>
+    <div class="tgcb__foot">
+      <input class="tgcb__in" id="tgcbIn" type="text" autocomplete="off" placeholder="Scrivi una domanda..." aria-label="Scrivi una domanda">
+      <button class="tgcb__send" id="tgcbSend" type="button">Invia</button>
+    </div>
+    <div class="tgcb__note">Assistente automatico. Non raccoglie né salva dati. Per casi specifici scrivi a social@tagup.it</div>
+  </div>
+  <button class="tgcb__btn" id="tgcbBtn" type="button" aria-label="Apri l'assistente TagUp" aria-expanded="false">
+    <span class="tgcb__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 20l1.4-4.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+    <span class="tgcb__x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+  </button>
+</div>
+
+<script>
+(function(){
+  var FAQ=[
+    {id:'cose',q:"Cos'è TagUp?",k:['cos','cosa e','che cosa','cos e','piattaforma','spiega','di cosa','di che'],
+     a:"TagUp è una piattaforma di sports intelligence per le società di basket italiane. In un solo posto trovi il tagging video, l'analisi e lo scouting, e la gestione della squadra. È nata in panchina, dentro una società vera, costruita da chi allena e fa analisi ogni settimana.",r:['funzioni','perchi','dietro']},
+    {id:'perchi',q:"Per chi è?",k:['chi serve','per chi','a chi','adatta','adatto','target','societa','dirigente','allenatore','analyst','analista'],
+     a:"È pensata per le società di basket e per il loro staff: allenatori, analyst e dirigenti. Va bene dalla Serie C ai settori giovanili, per chi vuole lavorare in modo organizzato senza gli strumenti costosi dei club professionistici.",r:['funzioni','demo','prezzo']},
+    {id:'funzioni',q:"Cosa fa l'app?",k:['funzion','cosa fa','serve a','moduli','caratteristiche','feature','che fa','come aiuta'],
+     a:"In sintesi fa tre cose:\n1) Tagging dal vivo, tagghi le azioni dal tablet mentre si gioca.\n2) Analisi e scouting, le statistiche escono dai tag, per i tuoi giocatori e per gli avversari.\n3) Gestione squadra: playbook, allenamenti, RPE e convocazioni, tutto nella stessa app.",r:['tagging','statistiche','dispositivi']},
+    {id:'tagging',q:"Come funziona il tagging?",k:['tagging','taggare','tagga','tag','pulsanti','personalizz','panchina','dal vivo','live'],
+     a:"Tagghi dalla panchina, con un tocco sul tablet per ogni azione mentre la partita va avanti. I pulsanti, i nomi e i colori li decidi tu, così il set di tag segue il modo di lavorare del tuo staff.",r:['statistiche','funzioni']},
+    {id:'statistiche',q:"Come nascono le statistiche?",k:['statistiche','dati','numeri','report','analisi','scouting','avversari','grafici'],
+     a:"Le statistiche nascono dai tag, senza ricopiare niente a mano. Dallo stesso schermo leggi i tuoi giocatori e gli avversari, così dal video arrivi al report pronto per l'allenamento.",r:['tagging','funzioni']},
+    {id:'dispositivi',q:"Su che dispositivi funziona?",k:['dispositiv','telefono','cellulare','tablet','pc','computer','iphone','android','ios','mac','windows'],
+     a:"Funziona su telefono, tablet e computer, sia iPhone che Android. Il tagging dal vivo di solito si fa dal tablet, il resto lo apri da dove ti è più comodo.",r:['installa','funzioni']},
+    {id:'installa',q:"Come installo l'app?",k:['installa','scarica','scaricare','download','store','app store','play store','aggiungere','come la metto'],
+     a:"Non serve lo store. Apri app.tagup.it dal telefono.\niPhone: con Safari tocca Condividi, poi Aggiungi alla schermata Home.\nAndroid: con Chrome tocca il menu a tre puntini, poi Installa app.\nCi metti un minuto.",r:['accesso','dispositivi']},
+    {id:'disponibile',q:"È già disponibile?",k:['disponibile','quando','esce','uscita','lancio','pronta','pronto','beta','in arrivo','gia usabile','si puo usare'],
+     a:"L'app è già in uso ogni settimana da una squadra reale, e adesso si sta aprendo ad altre società. Se vuoi vederla o provarla, scrivici e ti mostriamo come funziona.",r:['demo','prezzo']},
+    {id:'prezzo',q:"Quanto costa?",k:['prezzo','costa','costo','quanto','prezzi','abbonamento','pagare','piani','licenza','preventivo','tariffe','gratis','gratuito'],
+     a:"I prezzi non sono pubblici, perché dipendono da cosa serve alla tua società. Ci sono tre piani, dal più semplice al completo. Scrivici a social@tagup.it e ti prepariamo un preventivo e una demo.",r:['demo','perchi']},
+    {id:'demo',q:"Posso provarla?",k:['demo','provare','provarla','prova','vedere','mostrate','test','far vedere'],
+     a:"Sì. Ti facciamo una demo di circa 15 minuti su una partita vera. Scrivici a social@tagup.it e ci organizziamo.",r:['prezzo','contatti']},
+    {id:'privacy',q:"I dati sono al sicuro?",k:['privacy','sicur','gdpr','minoren','minori','genitori','consenso','protezione','dati personali','trattamento'],
+     a:"Sì, è un punto a cui teniamo. Ogni persona vede solo i dati per cui ha il permesso, con accessi divisi per ruolo, e i dati si usano solo per il servizio. Con i dati dei giocatori, spesso minorenni, seguiamo le regole GDPR e i consensi. Per domande specifiche scrivi a gestione@tagup.it.",r:['contatti','dietro']},
+    {id:'whitelabel',q:"Posso usarla col logo della mia società?",k:['logo','personalizzata','white label','marchio','colori','nostro logo','brand','societa davanti'],
+     a:"Sì. L'app può portare il logo e i colori della tua società in primo piano, con TagUp come tecnologia discreta in firma. Davanti c'è la tua società, non noi.",r:['prezzo','demo']},
+    {id:'dietro',q:"Chi c'è dietro TagUp?",k:['chi ce dietro','chi siete','chi sei','fondatore','renato','valigi','chi l ha fatta','team','chi la fa'],
+     a:"TagUp è un progetto di Renato Valigi, che allena in Serie C a Perugia e lavora nella comunicazione sportiva. L'app nasce da quello che serve davvero in panchina, non da un'azienda esterna al campo.",r:['cose','contatti']},
+    {id:'sport',q:"Funziona per altri sport?",k:['altri sport','calcio','pallavolo','volley','solo basket','sport diverso','pallamano','rugby'],
+     a:"Oggi TagUp è pensata e costruita sul basket italiano. L'idea è di crescere anche verso altri sport di squadra, ma il lavoro di adesso è tutto sul basket.",r:['cose','perchi']},
+    {id:'accesso',q:"Ho problemi di accesso",k:['password','accesso','accedere','login','entrare','dimenticata','notifiche','convocazioni','non entro','reimpostare'],
+     a:"Dalla schermata di accesso tocca Password dimenticata per reimpostarla. Al primo accesso accetta le notifiche, così ricevi convocazioni, messaggi e promemoria. Per qualsiasi problema scrivi a gestione@tagup.it.",r:['installa','contatti']},
+    {id:'contatti',q:"Come vi contatto?",k:['contatt','email','mail','scrivere','scrivervi','instagram','social','telefono','parlare','informazioni'],
+     a:"Per informazioni e demo scrivi a social@tagup.it. Per assistenza sull'app scrivi a gestione@tagup.it. Ci trovi anche su Instagram, @tagup_sportsintelligence.",r:['demo','accesso']}
+  ];
+  var START=['cose','funzioni','prezzo','demo','privacy','installa'];
+  var byId={}; FAQ.forEach(function(f){byId[f.id]=f});
+
+  var root=document.getElementById('tgcb'),
+      btn=document.getElementById('tgcbBtn'),
+      log=document.getElementById('tgcbLog'),
+      input=document.getElementById('tgcbIn'),
+      send=document.getElementById('tgcbSend'),
+      started=false;
+
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+  function linkify(t){
+    t=t.replace(/([a-z0-9._%+-]+@tagup\.it)/g,'<a href="mailto:$1">$1</a>');
+    t=t.replace(/\bapp\.tagup\.it\b/g,'<a href="https://app.tagup.it" target="_blank" rel="noopener">app.tagup.it</a>');
+    t=t.replace(/@tagup_sportsintelligence/g,'<a href="https://www.instagram.com/tagup_sportsintelligence" target="_blank" rel="noopener">@tagup_sportsintelligence</a>');
+    return t;
+  }
+  function scroll(){log.scrollTop=log.scrollHeight}
+  function bubble(text,who){var d=document.createElement('div');d.className='tgcb__msg '+(who==='me'?'tgcb__me':'tgcb__bot');d.innerHTML=who==='me'?text.replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c]}):linkify(text);log.appendChild(d);scroll();return d}
+  function chips(ids,label){
+    var wrap=document.createElement('div');wrap.className='tgcb__chips';
+    ids.forEach(function(id){var f=byId[id];if(!f)return;var b=document.createElement('button');b.className='tgcb__chip';b.type='button';b.textContent=f.q;b.addEventListener('click',function(){answerById(id,true)});wrap.appendChild(b)});
+    log.appendChild(wrap);scroll();return wrap;
+  }
+  function answerById(id,echo){var f=byId[id];if(!f)return;if(echo)bubble(f.q,'me');setTimeout(function(){bubble(f.a,'bot');if(f.r&&f.r.length)chips(f.r)},180)}
+  function match(text){
+    var n=' '+norm(text)+' ',best=null,score=0;
+    FAQ.forEach(function(f){var s=0;f.k.forEach(function(kw){if(n.indexOf(' '+norm(kw)+' ')>-1||n.indexOf(norm(kw))>-1)s+=norm(kw).split(' ').length});if(s>score){score=s;best=f}});
+    return score>0?best:null;
+  }
+  function ask(text){
+    text=text.trim();if(!text)return;bubble(text,'me');
+    var f=match(text);
+    setTimeout(function(){
+      if(f){bubble(f.a,'bot');if(f.r&&f.r.length)chips(f.r)}
+      else{bubble("Su questo non ho una risposta pronta. Scrivici a social@tagup.it e ti rispondiamo noi. Intanto puoi provare una di queste:",'bot');chips(START)}
+    },180);
+  }
+  function startChat(){if(started)return;started=true;bubble("Ciao, sono l'assistente automatico di TagUp, un chatbot a risposte preimpostate: non sei in chat con una persona. Posso dirti cos'è, come funziona l'app o come provarla. Tocca una domanda o scrivi la tua.",'bot');chips(START)}
+  function open(){root.classList.add('is-open');btn.setAttribute('aria-expanded','true');startChat();setTimeout(function(){input.focus()},80)}
+  function close(){root.classList.remove('is-open');btn.setAttribute('aria-expanded','false')}
+  btn.addEventListener('click',function(){root.classList.contains('is-open')?close():open()});
+  root.querySelector('.tgcb__close').addEventListener('click',close);
+  send.addEventListener('click',function(){ask(input.value);input.value=''});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ask(input.value);input.value=''}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('is-open'))close()});
+})();
+</script>
+<!-- ===== /TagUp assistant ===== -->
+
+</body></html>
