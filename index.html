@@ -345,6 +345,20 @@ html.tgjv-brand .brand .mark{opacity:0}.brand .mark{transition:opacity .25s ease
 <div class="rcz-l" id="rczL"></div>
 </section>
 <script>
+/* Conteggio visite: nessun cookie, nessun identificativo, nessun dato salvato nel dispositivo.
+   Parte solo un "+1" con l'etichetta di provenienza presa dal link (?da=instagram). */
+(function () {
+  try {
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl || navigator.webdriver) return;
+    var ok = ['instagram', 'facebook', 'linkedin', 'newsletter', 'app', 'qr'];
+    var m = /[?&]da=([a-z]{2,12})(?:&|$)/.exec(location.search);
+    var da = m && ok.indexOf(m[1]) >= 0 ? m[1] : (m ? 'altro' : 'diretto');
+    fetch("https://script.google.com/macros/s/AKfycbwuw8x1mXb0Ldk7HuaBTHwwKEgJn9FTNa7wWNFFjhA7RT7-coUIOFtiph7ZqDJxmI75iw/exec?visita=1&da=" + da,
+      { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+<script>
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbwuw8x1mXb0Ldk7HuaBTHwwKEgJn9FTNa7wWNFFjhA7RT7-coUIOFtiph7ZqDJxmI75iw/exec?recensioni=1";
   fetch(API).then(function (r) { return r.json(); }).then(function (d) {
