@@ -77,9 +77,43 @@ footer p{margin:.3rem 0}
 [hidden]{display:none!important}
 @media(max-width:520px){.top .btn{display:none}.card h3{font-size:1.8rem}.end .row .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style><style id="mn-css">
+/* menu di navigazione, uguale su tutte le pagine */
+.mn{display:flex;align-items:center;gap:4px}
+.mn__l{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:2px}
+.mn__l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font:600 15px/1 var(--text,system-ui);color:var(--soft,#d6dde6);text-decoration:none;border-radius:6px}
+.mn__l a:hover{color:var(--ink,#f4f1ea);background:rgba(244,241,234,.06)}
+.mn__l a[aria-current=page]{color:var(--ink,#f4f1ea);box-shadow:inset 0 -2px 0 var(--or,#ff5a1f);border-radius:0}
+.mn__l a:focus-visible,.mn__b:focus-visible,.mn__x:focus-visible,.mbar a:focus-visible,.mnp a:focus-visible{outline:2px solid var(--or,#ff5a1f);outline-offset:2px}
+.mn__d{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-left:8px;border-radius:6px;background:var(--or,#ff5a1f);color:var(--on-or,#0b0d10)!important;font:800 15px/1 var(--text,system-ui);text-decoration:none;white-space:nowrap}
+.mn__d:hover{background:#ff7a47}
+.mn__b{display:none;width:44px;height:44px;align-items:center;justify-content:center;margin-left:8px;border:1px solid var(--line-2,rgba(244,241,234,.34));border-radius:6px;background:rgba(11,13,16,.6);color:var(--ink,#f4f1ea);cursor:pointer}
+.mbar{position:fixed;z-index:50;left:0;right:0;top:0;padding-top:env(safe-area-inset-top,0px);background:rgba(11,13,16,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line,rgba(244,241,234,.16));transform:translateY(-110%);transition:transform .25s ease-out;visibility:hidden}
+.mbar.is-on{transform:none;visibility:visible}
+.mbar__in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:8px max(18px,env(safe-area-inset-right,0px)) 8px max(18px,env(safe-area-inset-left,0px))}
+.mbar__br{font:400 1.5rem/1 var(--display,Impact);text-transform:uppercase;letter-spacing:.02em;color:var(--ink,#f4f1ea);text-decoration:none;margin-right:auto}
+.mbar__br b{color:var(--or,#ff5a1f);font-weight:400}
+.mbar--st{position:sticky;transform:none;visibility:visible}
+.mnp{position:fixed;z-index:99998;inset:0;display:none;flex-direction:column;padding:max(18px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:#0b0d10;overflow:auto}
+.mnp.is-open{display:flex}
+.mnp__h{display:flex;align-items:center;justify-content:space-between;min-height:52px;margin-bottom:12px}
+.mnp__l{list-style:none;margin:0;padding:0}
+.mnp__l a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line,rgba(244,241,234,.16));font:800 1.35rem/1.1 var(--text,system-ui);color:var(--ink,#f4f1ea);text-decoration:none}
+.mnp__l a[aria-current=page]{color:var(--or,#ff5a1f)}
+.mnp .mn__d{margin:24px 0 0;justify-content:center;min-height:52px;font-size:17px}
+.mn__x{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-2,rgba(244,241,234,.34));border-radius:6px;background:transparent;color:var(--ink,#f4f1ea);cursor:pointer}
+html.mnp-lock{overflow:hidden}
+@media (max-width:900px){.mn__l,.mn .mn__d{display:none}.mn__b{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){.mbar{transition:none}}
+</style><style id="allinea-home">
+h1,h2,h3{font-family:var(--text);font-weight:800;text-transform:none;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(2.3rem,5vw,3.6rem);max-width:18ch;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.4vw,2.5rem);text-wrap:balance}
+.card h3{font-size:1.75rem;letter-spacing:-.015em}
+.faq summary,details summary{font-family:var(--text)}
 </style></head><body>
 <a class="skip" href="#main">Vai al contenuto</a>
-<header class="in top"><a class="brand" href="/" aria-label="TagUp, pagina iniziale">Tag<b>Up</b></a><a class="btn btn--s" href="mailto:social@tagup.it?subject=Demo%20TagUp">Chiedi una demo</a></header>
+<header class="mbar mbar--st"><div class="mbar__in"><a class="mbar__br" href="index.html" aria-label="TagUp, pagina iniziale">Tag<b>Up</b></a><nav class="mn" aria-label="Menu principale"><ul class="mn__l"><li><a href="index.html#cosa">Cosa arriva</a></li><li><a href="index.html#per-chi">Per chi è</a></li><li><a href="prezzi.html" aria-current="page">Pacchetti e prezzi</a></li><li><a href="index.html#app">Scarica l'app</a></li><li><a href="#faq">Domande</a></li></ul><a class="mn__d" href="mailto:social@tagup.it?subject=Demo%20TagUp">Chiedi una demo</a><button class="mn__b" type="button" aria-expanded="false" aria-controls="mnP" aria-label="Apri il menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></div></header>
 <main id="main">
 
 <section class="in hero">
@@ -111,7 +145,7 @@ footer p{margin:.3rem 0}
 <li>Logo e colori della società, giochi e frasi</li>
 <li>Assistenza via email</li>
 </ul>
-<a class="btn" href="mailto:social@tagup.it?subject=Pacchetto%20Starter%20-%20richiesta%20informazioni">Chiedi informazioni</a>
+<a class="btn" href="mailto:social@tagup.it?subject=Pacchetto%20Starter%20-%20richiesta%20informazioni">Chiedi del pacchetto Starter</a>
 </article>
 
 <article class="card card--hi" aria-labelledby="pPro">
@@ -131,7 +165,7 @@ footer p{margin:.3rem 0}
 <li>Coach Tagup, l'assistente automatico dell'app: impegni, partite, classifica, statistiche, avversari e confronti</li>
 <li>Richieste di collegamento con lo staff di altre società</li>
 </ul>
-<a class="btn btn--or" href="mailto:social@tagup.it?subject=Pacchetto%20Pro%20-%20richiesta%20informazioni">Chiedi informazioni</a>
+<a class="btn btn--or" href="mailto:social@tagup.it?subject=Pacchetto%20Pro%20-%20richiesta%20informazioni">Chiedi del pacchetto Pro</a>
 </article>
 
 <article class="card" aria-labelledby="pAll">
@@ -147,7 +181,7 @@ footer p{margin:.3rem 0}
 <li>Riepilogo della settimana per lo staff: presenze, RPE, carico</li>
 <li>Assistenza prioritaria</li>
 </ul>
-<a class="btn" href="mailto:social@tagup.it?subject=Pacchetto%20All-Star%20-%20richiesta%20informazioni">Chiedi informazioni</a>
+<a class="btn" href="mailto:social@tagup.it?subject=Pacchetto%20All-Star%20-%20richiesta%20informazioni">Chiedi del pacchetto All-Star</a>
 </article>
 
 </div>
@@ -172,7 +206,7 @@ footer p{margin:.3rem 0}
 <li>Coach Tagup: domande su partite, classifica e statistiche</li>
 <li>Assistenza via email</li>
 </ul>
-<a class="btn" href="mailto:social@tagup.it?subject=Pacchetto%20Scout%20-%20richiesta%20informazioni">Chiedi informazioni</a>
+<a class="btn" href="mailto:social@tagup.it?subject=Pacchetto%20Scout%20-%20richiesta%20informazioni">Chiedi del pacchetto Scout</a>
 </article>
 
 <article class="card card--hi" aria-labelledby="pHead">
@@ -192,7 +226,7 @@ footer p{margin:.3rem 0}
 <li>Impegni nel calendario del telefono</li>
 <li>Presenze agli allenamenti, gestione dei ragazzi e Tagging Under, segnati da te <span class="soon">In arrivo</span></li>
 </ul>
-<a class="btn btn--or" href="mailto:social@tagup.it?subject=Pacchetto%20Head%20Scout%20-%20richiesta%20informazioni">Chiedi informazioni</a>
+<a class="btn btn--or" href="mailto:social@tagup.it?subject=Pacchetto%20Head%20Scout%20-%20richiesta%20informazioni">Chiedi del pacchetto Head Scout</a>
 </article>
 
 </div>
@@ -258,4 +292,13 @@ footer p{margin:.3rem 0}
   window.addEventListener('hashchange',seg);seg();
 })();
 </script>
-</body></html>
+<div class="mnp" id="mnP" role="dialog" aria-modal="true" aria-label="Menu"><div class="mnp__h"><a class="mbar__br" href="index.html">Tag<b>Up</b></a><button class="mn__x" type="button" aria-label="Chiudi il menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="mnp__l"><li><a href="index.html#cosa">Cosa arriva</a></li><li><a href="index.html#per-chi">Per chi è</a></li><li><a href="prezzi.html" aria-current="page">Pacchetti e prezzi</a></li><li><a href="index.html#app">Scarica l'app</a></li><li><a href="#faq">Domande</a></li></ul><a class="mn__d" href="mailto:social@tagup.it?subject=Demo%20TagUp">Chiedi una demo</a></div><script>(function(){var p=document.getElementById('mnP');if(!p)return;var last=null;
+function apri(b){last=b;p.classList.add('is-open');document.documentElement.classList.add('mnp-lock');document.querySelectorAll('.mn__b').forEach(function(x){x.setAttribute('aria-expanded','true')});var f=p.querySelector('.mn__x');if(f)f.focus()}
+function chiudi(){p.classList.remove('is-open');document.documentElement.classList.remove('mnp-lock');document.querySelectorAll('.mn__b').forEach(function(x){x.setAttribute('aria-expanded','false')});if(last)last.focus()}
+document.querySelectorAll('.mn__b').forEach(function(b){b.addEventListener('click',function(){apri(b)})});
+p.querySelector('.mn__x').addEventListener('click',chiudi);
+p.addEventListener('click',function(e){if(e.target.closest('a'))chiudi()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('is-open'))chiudi()});
+var bar=document.querySelector('.mbar:not(.mbar--st)'),reel=document.querySelector('.reel');
+if(bar&&reel&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){var on=!e.isIntersecting;bar.classList.toggle('is-on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelectorAll('a,button').forEach(function(a){a.tabIndex=on?0:-1})})},{threshold:0,rootMargin:'-80px 0px 0px 0px'}).observe(reel)}
+})();</script></body></html>
