@@ -86,7 +86,7 @@ function draw(){
   labelDymo(RUB,W-74-(RUB.length*24+44),212);
   // firma: simbolo TagUp su un pezzo di nastro
   x.save();x.translate(W-372,H-212);x.rotate(0.03);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=14;x.shadowOffsetY=7;tapeStrip(300,112,'#FBFAF3');x.shadowColor='transparent';
-  const lw2=74,lh2=lw2*logo.height/logo.width;x.drawImage(logo,20,(112-lh2)/2,lw2,lh2);x.font='400 50px Marker';x.fillStyle=INKM;x.textAlign='left';x.textBaseline='middle';x.fillText('Tag',104,60);const tw=x.measureText('Tag').width;x.fillStyle='#FF5A1F';x.fillText('Up',104+tw,60);x.restore();
+  const lw2=74,lh2=lw2*logo.height/logo.width;{const f=document.createElement('canvas');f.width=logo.width;f.height=logo.height;const g=f.getContext('2d');g.drawImage(logo,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#FF5A1F';g.fillRect(0,0,f.width,f.height);x.drawImage(f,20,(112-lh2)/2,lw2,lh2)}x.font='400 50px Marker';x.fillStyle=INKM;x.textAlign='left';x.textBaseline='middle';x.fillText('Tag',104,60);const tw=x.measureText('Tag').width;x.fillStyle='#FF5A1F';x.fillText('Up',104+tw,60);x.restore();
 }
 window.ready=Promise.all([document.fonts.load('400 40px Marker'),document.fonts.load('700 40px Kalam'),new Promise(r=>{logo.complete?r():logo.onload=r})]).then(()=>{buildWall('sughero');draw()});
 </script></body></html>
