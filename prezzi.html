@@ -111,9 +111,29 @@ h1{font-size:clamp(2.3rem,5vw,3.6rem);max-width:18ch;text-wrap:balance}
 h2{font-size:clamp(1.8rem,3.4vw,2.5rem);text-wrap:balance}
 .card h3{font-size:1.75rem;letter-spacing:-.015em}
 .faq summary,details summary{font-family:var(--text)}
+</style><style id="cf-css">
+.cf__in{margin:.6rem 0 0;color:var(--soft)}
+.cf__ctl{margin:1.4rem 0 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 14px}
+.cf__sel{display:flex;flex-direction:column;gap:.35rem;flex:1 1 200px;max-width:280px}
+.cf__sel span{font-size:.82rem;font-weight:700;color:var(--mut)}
+.cf__sel select{min-height:48px;padding:0 2.4rem 0 .9rem;border:1px solid var(--line-2);border-radius:8px;background:#12151a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ff5a1f' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .9rem center;color:var(--ink);font:700 1rem var(--text);appearance:none;-webkit-appearance:none;cursor:pointer}
+.cf__sel select:hover{border-color:var(--or)}
+.cf__vs{padding-bottom:.8rem;font:400 1.2rem var(--display);text-transform:uppercase;color:var(--mut)}
+.cf__chk{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;font-size:.95rem;color:var(--soft);cursor:pointer}
+.cf__chk input{width:20px;height:20px;accent-color:var(--or)}
+.cf__sum{margin:1rem 0 .8rem;font-size:.95rem;color:var(--mut)}
+.cf__t{min-width:520px}
+.cf__t thead th:not(:first-child){text-align:center;width:30%}
+.cf__t tbody th{font:500 .95rem var(--text);letter-spacing:0;text-transform:none;color:var(--soft);background:transparent}
+.cf__t td{font-size:.92rem}
+.cf__t tr.dif td.win{background:rgba(255,90,31,.1);color:var(--ink);font-weight:700}
+.cf__t tr.dif th::after{content:"cambia";margin-left:.5rem;padding:1px 7px;border-radius:99px;border:1px solid rgba(255,90,31,.6);font-size:.7rem;font-weight:700;color:var(--or-t);vertical-align:1px}
+.cf__t tr.hid{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cf__t thead th{position:static}@media (max-width:620px){.cf__vs{display:none}.cf__sel{max-width:none}.cf__t{min-width:0;font-size:.88rem}.cf__t th,.cf__t td{padding:.6rem .55rem}.cf__t tr.dif th::after{display:block;width:max-content;margin:.3rem 0 0}}
 </style></head><body>
 <a class="skip" href="#main">Vai al contenuto</a>
-<header class="mbar mbar--st"><div class="mbar__in"><a class="mbar__br" href="index.html" aria-label="TagUp, pagina iniziale">Tag<b>Up</b></a><nav class="mn" aria-label="Menu principale"><ul class="mn__l"><li><a href="index.html#cosa">Cosa arriva</a></li><li><a href="index.html#per-chi">Per chi è</a></li><li><a href="index.html#storia">La storia</a></li><li><a href="prezzi.html" aria-current="page">Pacchetti e prezzi</a></li><li><a href="index.html#app">Scarica l'app</a></li><li><a href="#faq">Domande</a></li></ul><a class="mn__d" href="mailto:social@tagup.it?subject=Demo%20TagUp">Chiedi una demo</a><button class="mn__b" type="button" aria-expanded="false" aria-controls="mnP" aria-label="Apri il menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></div></header>
+<header class="mbar mbar--st"><div class="mbar__in"><a class="mbar__br" href="index.html" aria-label="TagUp, pagina iniziale">Tag<b>Up</b></a><nav class="mn" aria-label="Menu principale"><ul class="mn__l"><li><a href="index.html#cosa">Cosa arriva</a></li><li><a href="index.html#per-chi">Per chi è</a></li><li><a href="storia.html">La storia</a></li><li><a href="prezzi.html" aria-current="page">Pacchetti e prezzi</a></li><li><a href="index.html#app">Scarica l'app</a></li><li><a href="#faq">Domande</a></li></ul><a class="mn__d" href="mailto:social@tagup.it?subject=Demo%20TagUp">Chiedi una demo</a><button class="mn__b" type="button" aria-expanded="false" aria-controls="mnP" aria-label="Apri il menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></div></header>
 <main id="main">
 
 <section class="in hero">
@@ -231,36 +251,22 @@ h2{font-size:clamp(1.8rem,3.4vw,2.5rem);text-wrap:balance}
 </div>
 </section>
 
-<section class="in cmp" aria-labelledby="hCmp">
-<h2 id="hCmp">Confronta i pacchetti per le società</h2>
-<div class="tw" tabindex="0" role="region" aria-labelledby="hCmp">
-<table>
-<thead><tr><th scope="col">Funzione</th><th scope="col">Starter</th><th scope="col">Pro</th><th scope="col">All-Star</th></tr></thead>
-<tbody>
-<tr><th scope="row">Squadre</th><td>1</td><td>fino a 3</td><td>fino a 5</td></tr>
-<tr><th scope="row">Persone tra staff e giocatori</th><td>fino a 20</td><td>fino a 70</td><td>fino a 150</td></tr>
-<tr class="sez"><th scope="rowgroup" colspan="4">Organizzazione</th></tr>
-<tr><th scope="row">Impegni, roster, presenze, convocazioni, Under</th><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td></tr>
-<tr><th scope="row">RPE e carichi di lavoro</th><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td></tr>
-<tr><th scope="row">Avvisi e notifiche sul telefono</th><td class="n">-</td><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td></tr>
-<tr><th scope="row">Riepilogo della settimana per lo staff</th><td class="n">-</td><td class="n">-</td><td class="y" aria-label="Incluso"></td></tr>
-<tr class="sez"><th scope="rowgroup" colspan="4">Partite e analisi</th></tr>
-<tr><th scope="row">Tagging delle partite</th><td>10 al mese</td><td>illimitato</td><td>illimitato</td></tr>
-<tr><th scope="row">Copia del video su YouTube</th><td class="n">-</td><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td></tr>
-<tr><th scope="row">Tagging Under ed esportazione Excel</th><td class="n">-</td><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td></tr>
-<tr><th scope="row">Scouting e report sugli avversari</th><td class="n">-</td><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td></tr>
-<tr><th scope="row">Statistiche inserite a mano</th><td class="n">-</td><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td></tr>
-<tr><th scope="row">Mappa del campo e mappa di calore</th><td class="n">-</td><td class="n">-</td><td class="y" aria-label="Incluso"></td></tr>
-<tr><th scope="row">Schede in PDF di giocatori e squadre</th><td class="n">-</td><td class="n">-</td><td class="y" aria-label="Incluso"></td></tr>
-<tr class="sez"><th scope="rowgroup" colspan="4">Coach Tagup e collegamenti</th></tr>
-<tr><th scope="row">Coach Tagup, assistente automatico</th><td class="n">-</td><td class="y" aria-label="Incluso"></td><td>con resoconti</td></tr>
-<tr><th scope="row">Collegamenti con lo staff di altre società</th><td class="n">-</td><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td></tr>
-<tr class="sez"><th scope="rowgroup" colspan="4">Sempre compreso</th></tr>
-<tr><th scope="row">Account dei minorenni con consenso dei genitori</th><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td><td class="y" aria-label="Incluso"></td></tr>
-<tr><th scope="row">Assistenza</th><td>email</td><td>email</td><td>prioritaria</td></tr>
-</tbody>
-</table>
+<section class="in cmp" id="confronta" aria-labelledby="hCmp">
+<h2 id="hCmp">Confronta i pacchetti</h2>
+<p class="cf__in">Scegli due pacchetti e guarda cosa cambia tra l'uno e l'altro.</p>
+<div class="cf__ctl">
+<label class="cf__sel"><span>Primo pacchetto</span><select id="cfA"><option selected>Starter</option><option>Pro</option><option>All-Star</option><option>Scout</option><option>Head Scout</option></select></label>
+<span class="cf__vs" aria-hidden="true">vs</span>
+<label class="cf__sel"><span>Secondo pacchetto</span><select id="cfB"><option>Starter</option><option selected>Pro</option><option>All-Star</option><option>Scout</option><option>Head Scout</option></select></label>
+<label class="cf__chk"><input type="checkbox" id="cfD"> Solo le differenze</label>
 </div>
+<p class="cf__sum" id="cfS" aria-live="polite"></p>
+<div class="tw" tabindex="0" role="region" aria-labelledby="hCmp">
+<table class="cf__t"><caption class="sr">Confronto tra i due pacchetti scelti</caption>
+<thead><tr><th scope="col">Funzione</th><th scope="col" id="cfHA">Starter</th><th scope="col" id="cfHB">Pro</th></tr></thead>
+<tbody id="cfR"></tbody></table>
+</div>
+<noscript><p>Per confrontare i pacchetti serve JavaScript. Trovi tutte le funzioni nelle schede qui sopra.</p></noscript>
 <p class="nota-sv" style="margin:1.4rem 0 0;font-size:.82rem;color:var(--mut)">Pacchetti in fase di sviluppo: funzioni, limiti e struttura possono cambiare prima della versione definitiva.</p>
 </section>
 
@@ -292,7 +298,7 @@ h2{font-size:clamp(1.8rem,3.4vw,2.5rem);text-wrap:balance}
   window.addEventListener('hashchange',seg);seg();
 })();
 </script>
-<div class="mnp" id="mnP" role="dialog" aria-modal="true" aria-label="Menu"><div class="mnp__h"><a class="mbar__br" href="index.html">Tag<b>Up</b></a><button class="mn__x" type="button" aria-label="Chiudi il menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="mnp__l"><li><a href="index.html#cosa">Cosa arriva</a></li><li><a href="index.html#per-chi">Per chi è</a></li><li><a href="index.html#storia">La storia</a></li><li><a href="prezzi.html" aria-current="page">Pacchetti e prezzi</a></li><li><a href="index.html#app">Scarica l'app</a></li><li><a href="#faq">Domande</a></li></ul><a class="mn__d" href="mailto:social@tagup.it?subject=Demo%20TagUp">Chiedi una demo</a></div><script>(function(){var p=document.getElementById('mnP');if(!p)return;var last=null;
+<div class="mnp" id="mnP" role="dialog" aria-modal="true" aria-label="Menu"><div class="mnp__h"><a class="mbar__br" href="index.html">Tag<b>Up</b></a><button class="mn__x" type="button" aria-label="Chiudi il menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="mnp__l"><li><a href="index.html#cosa">Cosa arriva</a></li><li><a href="index.html#per-chi">Per chi è</a></li><li><a href="storia.html">La storia</a></li><li><a href="prezzi.html" aria-current="page">Pacchetti e prezzi</a></li><li><a href="index.html#app">Scarica l'app</a></li><li><a href="#faq">Domande</a></li></ul><a class="mn__d" href="mailto:social@tagup.it?subject=Demo%20TagUp">Chiedi una demo</a></div><script>(function(){var p=document.getElementById('mnP');if(!p)return;var last=null;
 function apri(b){last=b;p.classList.add('is-open');document.documentElement.classList.add('mnp-lock');document.querySelectorAll('.mn__b').forEach(function(x){x.setAttribute('aria-expanded','true')});var f=p.querySelector('.mn__x');if(f)f.focus()}
 function chiudi(){p.classList.remove('is-open');document.documentElement.classList.remove('mnp-lock');document.querySelectorAll('.mn__b').forEach(function(x){x.setAttribute('aria-expanded','false')});if(last)last.focus()}
 document.querySelectorAll('.mn__b').forEach(function(b){b.addEventListener('click',function(){apri(b)})});
@@ -301,4 +307,12 @@ p.addEventListener('click',function(e){if(e.target.closest('a'))chiudi()});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('is-open'))chiudi()});
 var bar=document.querySelector('.mbar:not(.mbar--st)'),reel=document.querySelector('.reel');
 if(bar&&reel&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){var on=!e.isIntersecting;bar.classList.toggle('is-on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelectorAll('a,button').forEach(function(a){a.tabIndex=on?0:-1})})},{threshold:0,rootMargin:'-80px 0px 0px 0px'}).observe(reel)}
-})();</script></body></html>
+})();</script><script>(function(){var D={"p": ["Starter", "Pro", "All-Star", "Scout", "Head Scout"], "r": [["Per chi è", ["Società", "Società", "Società", "Una persona", "Una persona"]], ["Squadre", ["1", "fino a 3", "fino a 5", "1 seguita, o free agent", "seguite illimitate"]], ["Persone", ["fino a 20", "fino a 70", "fino a 150", "1 utente", "1 utente"]], ["Impegni e calendario", [true, true, true, false, "nel calendario del telefono"]], ["Roster e profili", [true, true, true, true, true]], ["Presenze, convocazioni e gestione Under", [true, true, true, false, "in arrivo"]], ["RPE e carichi di lavoro", [true, true, true, false, false]], ["Avvisi e notifiche sul telefono", [false, true, true, false, false]], ["Classifica e statistiche ufficiali dei giocatori", [true, true, true, true, true]], ["Playbook e schemi", [true, true, true, true, true]], ["Tagging delle partite", ["10 al mese", "illimitato", "illimitato", "15 al mese", "illimitato"]], ["Copia del video su YouTube", [false, true, true, false, true]], ["Esportazione Excel del tagging", [false, true, true, true, true]], ["Tagging Under", [false, true, true, false, "in arrivo"]], ["Scouting e report sugli avversari", [false, true, true, true, true]], ["Statistiche inserite a mano", [false, true, true, false, true]], ["Video e statistiche visibili ai giocatori", [false, true, true, false, false]], ["Mappa del campo e mappa di calore", [false, false, true, false, true]], ["Schede e report in PDF", [false, false, true, false, true]], ["Coach Tagup, assistente automatico", [false, true, "con resoconti sugli avversari", "domande su partite e statistiche", "con resoconti sugli avversari"]], ["Collegamenti con lo staff di altre società", [false, true, true, false, true]], ["Riepilogo della settimana per lo staff", [false, false, true, false, false]], ["Logo e colori della società", [true, true, true, false, false]], ["Assistenza", ["email", "email", "prioritaria", "email", "email"]]]};var a=document.getElementById('cfA'),b=document.getElementById('cfB'),d=document.getElementById('cfD'),R=document.getElementById('cfR');if(!a||!R)return;
+function cell(v,w){var c=v===true?'y':v===false?'n':'';if(w)c+=' win';return '<td'+(c?' class="'+c.trim()+'"':'')+'>'+(v===true?'<span class="sr">Sì</span>':v===false?'No':v)+'</td>'}
+function sc(v){return v===false?0:1}
+function draw(){var ia=D.p.indexOf(a.value),ib=D.p.indexOf(b.value),h='',n=0;
+document.getElementById('cfHA').textContent=a.value;document.getElementById('cfHB').textContent=b.value;
+D.r.forEach(function(r){var va=r[1][ia],vb=r[1][ib],df=va!==vb;if(df)n++;var ca=cell(va,df&&sc(va)&&!sc(vb)),cb=cell(vb,df&&sc(vb)&&!sc(va));
+h+='<tr class="'+(df?'dif':'')+(d.checked&&!df?' hid':'')+'"><th scope="row">'+r[0]+'</th>'+ca+cb+'</tr>'});
+R.innerHTML=h;document.getElementById('cfS').textContent=ia===ib?'Hai scelto lo stesso pacchetto due volte.':n+' differenze tra '+a.value+' e '+b.value+'.'}
+[a,b,d].forEach(function(e){e.addEventListener('change',draw)});draw()})();</script></body></html>
