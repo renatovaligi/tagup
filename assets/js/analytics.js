@@ -226,20 +226,7 @@
     var choice = readChoice();
     if (choice === "granted") { loadGA(); }
     else if (choice === "denied") { stopGA(); }
-    else { dopoIntro(showBanner); }
-  }
-
-  // in home il banner aspetta la fine dell'animazione d'apertura (al massimo 9 secondi)
-  function dopoIntro(fn) {
-    if (!doc.querySelector(".reel")) { fn(); return; }
-    var inizio = Date.now();
-    (function guarda() {
-      var intro = doc.getElementById("tgjv");
-      var t = Date.now() - inizio;
-      var st = intro && intro.isConnected ? window.getComputedStyle(intro) : null;
-      var attiva = st && st.display !== "none" && st.visibility !== "hidden" && parseFloat(st.opacity) > 0.05;
-      if (t > 9000 || (!attiva && t > 1500)) { fn(); } else { window.setTimeout(guarda, 250); }
-    })();
+    else { showBanner(); }
   }
 
   if (doc.readyState === "loading") { doc.addEventListener("DOMContentLoaded", init); } else { init(); }

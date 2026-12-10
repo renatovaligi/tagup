@@ -14,3 +14,18 @@
 .tgck__x{position:absolute;top:.55rem;right:.55rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:#9aa5b3;cursor:pointer}
 .tgck__x:hover{color:#f4f1ea;background:rgba(244,241,234,.06)}
 .tgck__x:focus-visible{outline:2px solid #ff5a1f;outline-offset:1px}
+/* Finestra "Scrivici" per i link email */
+.tgmail{width:min(440px,calc(100vw - 32px));max-width:none;padding:1.5rem 1.4rem 1.3rem;border:1px solid rgba(244,241,234,.22);border-radius:14px;background:#12151a;color:#d6dde6;font:400 1rem/1.5 "Tagup Text",system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.tgmail::backdrop{background:rgba(5,7,10,.72)}
+.tgmail__t{margin:0 2.4rem .5rem 0;font:800 1.35rem/1.15 "Tagup Text",system-ui,sans-serif;color:#f4f1ea;letter-spacing:-.01em;text-transform:none}
+.tgmail__p{margin:0 0 1rem}
+.tgmail__addr{margin:0;font-weight:800;font-size:1.15rem;color:#f4f1ea;user-select:all;word-break:break-all}
+.tgmail__sub{margin:.2rem 0 0;font-size:.9rem;color:#9aa5b3}
+.tgmail__b{margin-top:1.2rem;display:flex;flex-direction:column;gap:.55rem}
+.tgmail__btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 1rem;border:1px solid rgba(244,241,234,.4);border-radius:8px;background:transparent;color:#f4f1ea!important;font:700 1rem "Tagup Text",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.tgmail__btn:hover{border-color:#f4f1ea}
+.tgmail__btn--p{background:#ff5a1f;border-color:#ff5a1f;color:#0b0d10!important;font-weight:800}
+.tgmail__btn--p:hover{background:#ff7a47}
+.tgmail__btn:focus-visible,.tgmail__x:focus-visible{outline:2px solid #ff5a1f;outline-offset:2px}
+.tgmail__x{position:absolute;top:.6rem;right:.6rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:#9aa5b3;cursor:pointer}
+.tgmail__x:hover{color:#f4f1ea;background:rgba(244,241,234,.06)}
