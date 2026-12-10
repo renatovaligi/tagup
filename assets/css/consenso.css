@@ -1,0 +1,12 @@
+/* Banner cookie di tagup.it: Rifiuta e Accetta con lo stesso peso */
+.tgck{position:fixed;z-index:100000;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));max-width:440px;padding:1.2rem 1.25rem;border:1px solid rgba(244,241,234,.22);border-radius:12px;background:#12151a;color:#d6dde6;font:400 .95rem/1.5 "Tagup Text",system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+@media (min-width:640px){.tgck{right:auto;left:max(24px,env(safe-area-inset-left,0px));bottom:max(24px,env(safe-area-inset-bottom,0px))}}
+.tgck__t{margin:0 0 .4rem;font-weight:800;font-size:1.05rem;color:#f4f1ea}
+.tgck__p{margin:0 0 1rem}
+.tgck__p a{color:#f4f1ea;text-decoration:underline;text-underline-offset:3px}
+.tgck__b{display:flex;gap:.6rem}
+.tgck__btn{flex:1 1 0;min-height:46px;border:1px solid rgba(244,241,234,.4);border-radius:8px;background:transparent;color:#f4f1ea;font:700 1rem "Tagup Text",system-ui,sans-serif;cursor:pointer}
+.tgck__btn:hover{border-color:#ff5a1f;color:#ff9a6b}
+.tgck__btn:focus-visible{outline:2px solid #ff5a1f;outline-offset:2px}
+.lnkck{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lnkck[hidden]{display:none}
