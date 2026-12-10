@@ -10,3 +10,7 @@
 .tgck__btn:focus-visible{outline:2px solid #ff5a1f;outline-offset:2px}
 .lnkck{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lnkck[hidden]{display:none}
+.tgck__t{padding-right:2.4rem}
+.tgck__x{position:absolute;top:.55rem;right:.55rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:#9aa5b3;cursor:pointer}
+.tgck__x:hover{color:#f4f1ea;background:rgba(244,241,234,.06)}
+.tgck__x:focus-visible{outline:2px solid #ff5a1f;outline-offset:1px}
