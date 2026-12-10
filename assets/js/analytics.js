@@ -14,7 +14,7 @@
 (function () {
   "use strict";
 
-  var GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
+  var GA_MEASUREMENT_ID = "G-JKM1TT1BYN";
 
   if (!/^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID) || /^G-X+$/.test(GA_MEASUREMENT_ID)) { return; }
 
