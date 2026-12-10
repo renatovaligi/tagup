@@ -115,6 +115,8 @@
     banner.setAttribute("role", "region");
     banner.setAttribute("aria-label", "Preferenze cookie");
     banner.innerHTML =
+      '<button type="button" class="tgck__x" data-consent="denied" aria-label="Chiudi: continua senza accettare">' +
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
       '<p class="tgck__t">Cookie e statistiche</p>' +
       '<p class="tgck__p">Usiamo Google Analytics per contare in forma aggregata le visite e capire quali pagine interessano di più, ' +
       "solo se accetti. Se rifiuti non scriviamo nessun cookie di analisi e il sito funziona uguale. " +
